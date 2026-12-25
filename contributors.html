@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contributors - MyDOS</title>
+  <meta name="description" content="Meet the people behind MyDOS and find out how to contribute.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MyDOS</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#docs">Documentation</a>
+        <a href="install.html">Install guide</a>
+        <a href="contributors.html" aria-current="page">Contributors</a>
+        <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button id="theme-sun" type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+            </svg>
+          </button>
+          <button id="theme-moon" type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1>Contributors</h1>
+    <p class="lead">MyDOS is built in the open. Thanks to everyone who helps make the project better.</p>
+
+    <section class="block" aria-labelledby="project-maintainer">
+      <h2 id="project-maintainer">Project maintainer</h2>
+      <p><a href="https://github.com/Avianca17" target="_blank" rel="noopener">Avianca17</a> created and maintains MyDOS.</p>
+    </section>
+
+    <section class="block" aria-labelledby="all-contributors">
+      <h2 id="all-contributors">All contributors</h2>
+      <p id="contributors-status" role="status" aria-live="polite">Loading contributors from GitHub…</p>
+      <ul class="contributors-list" id="contributors-list" aria-label="MyDOS contributors"></ul>
+      <p><a class="btn" href="https://github.com/Avianca17/MyDOS/graphs/contributors" target="_blank" rel="noopener">View contributors on GitHub</a></p>
+    </section>
+
+    <section class="block" aria-labelledby="contribute">
+      <h2 id="contribute">Contribute to MyDOS</h2>
+      <p>Found a bug or have an idea? Open an issue or submit a pull request in the <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">MyDOS repository</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+      <a href="index.html">MyDOS home</a>
+    </div>
+  </footer>
+  <script src="contributors.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDOS - Hobby Operating System</title>
+  <meta name="description" content="MyDOS is a hobby operating system for 32-bit x86 PCs, written in C and assembly. Documentation, manual install guide, and source code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">MyDOS</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#docs">Documentation</a>
+        <a href="install.html">Install guide</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button id="theme-sun" type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+            </svg>
+          </button>
+          <button id="theme-moon" type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <figure class="banner container">
+      <img src="img/banner.png" alt="MyDOS banner">
+    </figure>
+
+    <section class="hero container">
+      <div class="hero-copy">
+        <h1>MyDOS</h1>
+        <p class="lead">Hobby operating system for 32-bit x86 PCs, written in C and assembly. Boots with Limine on BIOS and UEFI. Runs in QEMU, VirtualBox, VMware, and 86Box.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="install.html">Install guide</a>
+          <a class="btn" href="#docs">Documentation</a>
+          <a class="btn" href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <img src="img/readmeimg.png" alt="MyDOS running in VirtualBox">
+        <figcaption>MyDOS running in VirtualBox</figcaption>
+      </figure>
+    </section>
+
+    <section id="docs" class="section container">
+      <h2>Documentation</h2>
+
+      <div class="block">
+        <h3>Build and run</h3>
+        <p>Requires GCC with 32-bit support, GNU make, NASM, GNU binutils, Limine, and <code>xorriso</code>.</p>
+<pre><code>make
+make run</code></pre>
+        <p>ISO: <code>build/MyDOS.iso</code>. RTL8139 instead of e1000:</p>
+<pre><code>make run QEMU_NET_ARGS='-nic user,model=rtl8139'</code></pre>
+        <p>Limine data dir: <code>make LIMINE_DATA_DIR=/path/to/limine/data</code>. Clean: <code>make clean</code>.</p>
+      </div>
+
+      <div class="block">
+        <h3>Shell</h3>
+        <p><code>help</code> lists commands, <code>help &lt;command&gt;</code> shows its manual page. History, arrow-key editing, Tab completion.</p>
+<pre><code>change-theme matrix
+loadkeys us
+set PS1=\u@\h:\W\$</code></pre>
+        <p>Themes: <code>default</code>, <code>matrix</code>, <code>ocean</code>, <code>sunset</code>. Layouts: <code>us</code>, <code>de</code>, <code>fr</code>. System info: <code>fetch</code>.</p>
+      </div>
+
+      <div class="block">
+        <h3>Flint package manager</h3>
+        <p>Package index: <a href="http://mydos-pkgs.duckdns.org/packages.txt" target="_blank" rel="noopener">mydos-pkgs.duckdns.org/packages.txt</a></p>
+<pre><code>flint sync
+flint search limine
+flint info limine
+flint install limine</code></pre>
+        <p>Programs install to <code>/usr/bin</code>. Also: <code>uninstall</code>, <code>fetch</code>, <code>source</code>, <code>pkg-clean</code>.</p>
+      </div>
+
+      <details class="deps">
+        <summary>Build dependencies by operating system</summary>
+        <div class="deps-grid">
+          <div>
+            <h4>Ubuntu / Mint / Debian</h4>
+<pre><code>sudo apt update
+sudo apt install build-essential gcc-multilib nasm xorriso tar coreutils qemu-system-x86 qemu-utils limine mtools</code></pre>
+          </div>
+          <div>
+            <h4>Arch / Arch-based</h4>
+<pre><code>sudo pacman -S base-devel nasm xorriso tar coreutils qemu-full limine mtools</code></pre>
+          </div>
+          <div>
+            <h4>Gentoo Linux</h4>
+<pre><code>sudo emerge --ask sys-devel/base-devel dev-lang/nasm sys-apps/xorriso app-arch/tar sys-apps/coreutils app-emulation/qemu sys-boot/limine sys-fs/mtools</code></pre>
+          </div>
+          <div>
+            <h4>Void Linux</h4>
+<pre><code>sudo xbps-install -S base-devel nasm xorriso tar coreutils qemu-system-i386 limine mtools</code></pre>
+          </div>
+          <div>
+            <h4>FreeBSD / OpenBSD / NetBSD</h4>
+<pre><code>doas pkg install gcc gmake nasm xorriso qemu limine
+doas pkg_add gcc gmake nasm libisoburn qemu limine
+doas pkgin install gcc gmake nasm libisoburn qemu limine</code></pre>
+          </div>
+          <div>
+            <h4>Windows (MSYS2 UCRT64)</h4>
+<pre><code>pacman -S base-devel mingw-w64-ucrt-x86_64-toolchain nasm mtools xorriso qemu</code></pre>
+          </div>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install Guide - MyDOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head> 
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner"> <!--top bar thing-->
+      <a class="brand" href="index.html">MyDOS</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#docs">Documentation</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="index.html">Home Page</a>
+        <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button id="theme-sun" type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+            </svg>
+          </button>
+          <button id="theme-moon" type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <img class="banner-installer" src="img/banner.png"></img>
+  <main class="section container">
+    <h2>Welcome to the install guide!</h2>
+
+    <p class="warning"><strong>Warning:</strong> formatting or installing boot code erases all data on the target drive. Check the drive letter with <code>lsdrv</code> first.</p>
+
+    <ol class="steps">
+
+      <li>
+        <h3>Boot the installer</h3>
+        <p>Get an ISO from <a href="https://github.com/Avianca17/MyDOS/releases" target="_blank" rel="noopener">GitHub Releases</a>, or build with <code>make</code>. If you build yourself, the ISO will be in build/MyDOS.iso.</p>
+        <p>If you are on a UEFI machine, you'll have to turn Secure Boot off, otherwise it's not going to boot.</p>
+        <p>If everything was done right, you should see something like this on your screen:</p>
+        <img class="banner-installer" src="img/boot.png">
+        <p>Select the <code>Boot Installer</code> entry.
+      </li>
+
+      <li>
+        <h3>Find the target drive</h3>
+        <p>This is a very important step! To install MyDOS safely, you need to select a drive with no data/a drive you already intend on wiping.</p>
+        <p>Find all drives by running:</p>
+<pre><code>lsdrv</code></pre>
+        <p>You should see something similar to this pop up:</p>
+<pre class="lsdrv-out"><code># lsdrv
+drive 4:   Unnamed Drive                        <span class="ok">available</span>
+<span class="muted">No MBR partition table detected.</span>
+# <span class="cursor">_</span></code></pre>
+      </li>
+      <li>
+
+        <h3>MBR partition + Formatting as FAT32</h3>
+        <p>If <code>lsdrv</code> returned "No MBR partition table detected.", then we will have to make one.</p>
+<pre class="lsdrv-out"><code># mk-mbr-part 4:/
+mk-mbr-part: MBR and FAT32 setup complete.
+# <span class="cursor">_</span></code></pre>
+        <p>Now, format the disk as FAT32:</p>
+<pre class="lsdrv-out"><code># mkfat -f 32 4:/
+Formatting drive 4:/ as FAT32<span class="error">; all data will be erased.</span>
+mkfat: FAT32 format complete.
+# <span class="cursor">_</span></code></pre>
+      </li>
+      <li>
+        <h3>Install the kernel and bootloader</h3>
+        <p>Now comes the most important part of installing MyDOS: installing the kernel itself and the bootloader (Limine).</p>
+        <p>Its a very simple process! You just have to get `packages.txt` by typing <code>flint sync</code>, and then install them!</p>
+<pre class="lsdrv-out"><code># flint sync
+flint: syncing package index...
+flint: index saved to /flint/packages.txt
+# <span class="cursor">_</span></code></pre>
+        <p>Fetch the latest kernel as of December 25th 2026:</p>
+<pre class="lsdrv-out"><code># flint install sys-kernel/mydoskernel-0.8
+flint: downloading <span class="muted">mydoskernel-0.8</span>
+flint: download complete
+flint: installing package...
+flint: installed files from downloaded package
+# <span class="cursor">_</span></code></pre>
+        <p>Move it to /boot/limine</p>
+<pre class="lsdrv-out"><code># mv /boot/mydoskernel.bin /boot/limine
+
+# <span class="cursor">_</span></code></pre>
+        <p>And now install the bootloader:</p>
+<pre class="lsdrv-out"><code># flint install sys-boot/limine
+flint: downloading <span class="muted">limine</span>
+flint: download complete
+flint: installing package...
+flint: installed files from downloaded package
+# <span class="cursor">_</span></code></pre>
+</code>
+      </li>
+      <li>
+        <h3>BIOS boot code</h3>
+        <p>Great! We now have the kernel and Limine installed. Now let's install the BIOS boot code with this simple command:</p>
+<pre class="lsdrv-out"><code># install-boot-code 4:/
+Installing the required boot code...
+All done!
+# <span class="cursor">_</span></code></pre>
+        <p>Requires FAT32, first partition at LBA 63+, sectors 8-62 free. UEFI: boot <code>BOOTX64.EFI</code> / <code>BOOTIA32.EFI</code> directly.</p>
+      </li>
+      <li>
+        <h3>(Optional, but heavily recommended) System commands</h3>
+        <p>To actually get the most out of your system, install the other commands! Since theyre .elf files they won't be included in the kernel.</p>
+<pre class="lsdrv-out"><code># iorc 4:/
+Installing system commands and license...
+System commands and license installed.
+# <span class="cursor">_</span></code></pre>
+        <p>Core commands to <code>/usr/bin/</code>, Terminus license to <code>/usr/share/licenses/terminus/</code>.</p>
+      </li>
+      <li>
+        <h3>Reboot</h3>
+        <p>Nice job! We got MyDOS installed. Now, pull out your installation media, and reboot.</p>
+        <pre><code>rbt</code></pre>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Avianca17/MyDOS" target="_blank" rel="noopener">Source code</a>
+    </div>
+  </footer>
+</body>
+</html>
