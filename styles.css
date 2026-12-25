@@ -506,9 +506,62 @@ main.section {
   .steps img {
     display: block;
     width: 100%;
-    max-width: 390px;
+    max-width: none;
     height: auto;
     margin-inline: auto;
+  }
+
+  .install-guide {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .install-guide .steps h3 {
+    font-size: 0.92rem;
+  }
+
+  .install-guide .steps p {
+    overflow-wrap: anywhere;
+  }
+
+  .install-guide .steps {
+    min-width: 0;
+  }
+
+  .install-guide .steps li {
+    min-width: 0;
+    padding-left: 2.4rem;
+  }
+
+  .install-guide code {
+    overflow-wrap: anywhere;
+  }
+
+  #docs {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  #docs h3 {
+    font-size: 0.92rem;
+  }
+
+  #docs p {
+    overflow-wrap: anywhere;
+  }
+
+  #docs code {
+    overflow-wrap: anywhere;
+  }
+
+  #docs pre {
+    max-width: 100%;
+    padding: 0.65rem 0.7rem;
+  }
+
+  #docs .deps-grid pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .hero {
