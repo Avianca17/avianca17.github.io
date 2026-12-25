@@ -458,14 +458,40 @@ main.section {
 }
 
 @media (max-width: 560px) {
+  .container {
+    width: calc(100% - 1.25rem);
+  }
+
   .header-inner {
     flex-wrap: wrap;
-    padding-block: 0.6rem;
+    align-items: flex-start;
+    gap: 0.35rem 0.75rem;
+    padding-block: 0.65rem;
   }
 
   .nav {
-    gap: 0.8rem;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
     font-size: 0.85rem;
+  }
+
+  .banner {
+    margin-top: 0.75rem;
+  }
+
+  .hero {
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+  }
+
+  .section {
+    padding: 1.5rem 0;
+  }
+
+  .deps-grid {
+    gap: 0.8rem;
+    padding-inline: 0.65rem;
   }
 
   .footer-inner {
